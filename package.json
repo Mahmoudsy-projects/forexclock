@@ -1,6 +1,6 @@
 {
   "name": "forex-clock-widget",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Tehran time + Forex sessions desktop widget for Windows",
   "main": "src/main.js",
   "author": "Forex Clock",
