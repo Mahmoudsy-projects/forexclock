@@ -1,0 +1,33 @@
+name: Publish Forex Clock 2.2.2
+on:
+  push:
+    branches: [refine-widget-dial-layout]
+    paths: [.github/workflows/publish-2.2.2.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - name: Publish Windows portable release
+        shell: pwsh
+        run: |
+          $exe = 'dist/ForexClock-portable-2.2.2.exe'
+          $sha = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$sha  ForexClock-portable-2.2.2.exe" | Set-Content -Encoding ascii dist/SHA256SUMS.txt
+          gh release create v2.2.2 $exe docs/ForexClock-Guide-fa.pdf dist/SHA256SUMS.txt --target $env:GITHUB_SHA --latest --title 'Forex Clock v2.2.2' --notes 'Move the compact hour labels inward without widening the rim. The checksum asset applies to this release build.'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

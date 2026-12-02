@@ -12,7 +12,7 @@
   // Dial geometry in SVG units for each view.
   const G = {
     full: { vb: 340, cx: 170, r0: 132, step: 18, w: 12, disc: 152, tickOut: 149, majIn: 145, minIn: 146, minW: 1.5, majW: 2.5, lblR: 161, lblFs: 11, nameFs: 8.5, nameLs: 1.4, nameDy: 3, handT: -16, handH: 136, tip: 6, hub: 7, hub2: 2.5, pad: 11 },
-    compact: { vb: 316, cx: 158, r0: 121, step: 16, w: 10, disc: 150, tickOut: 138, majIn: 134, minIn: 135, minW: 1.4, majW: 2.4, lblR: 146, lblFs: 10.5, nameFs: 7.5, nameLs: 1.1, nameDy: 2.6, handT: -14, handH: 127, tip: 5.5, hub: 6.5, hub2: 2.3, pad: 9 },
+    compact: { vb: 316, cx: 158, r0: 121, step: 16, w: 10, disc: 150, tickOut: 138, majIn: 134, minIn: 135, minW: 1.4, majW: 2.4, lblR: 141, lblFs: 10.5, nameFs: 7.5, nameLs: 1.1, nameDy: 2.6, handT: -14, handH: 127, tip: 5.5, hub: 6.5, hub2: 2.3, pad: 9 },
   };
   const VIEW = new URLSearchParams(location.search).get('view') === 'compact' ? 'compact' : 'full';
   const g = G[VIEW];
@@ -72,6 +72,7 @@
     const gArcs = el('g', {}, svg), gOvl = el('g', {}, svg), gNames = el('g', {}, svg);
     let minor = '', major = '';
     for (let h = 0; h < 24; h++) {
+      if (VIEW === 'compact' && h % 3 === 0) continue; // The inward labels occupy these tick positions.
       const maj = h % 6 === 0, a = P(g.tickOut, h * 15), b = P(maj ? g.majIn : g.minIn, h * 15);
       const seg = 'M' + f2(a[0]) + ' ' + f2(a[1]) + 'L' + f2(b[0]) + ' ' + f2(b[1]);
       if (maj) major += seg; else minor += seg;
