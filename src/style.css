@@ -129,7 +129,7 @@ button, input, select, textarea, .nodrag, .settings, .settings * { -webkit-app-r
 
 /* ---------- COMPACT (design E): round widget, 380px design size, zoomed to the window ---------- */
 .cmp { position: relative; width: 380px; height: 380px; }
-#dialCmp { width: 316px; height: 316px; position: absolute; left: 32px; top: 32px; -webkit-app-region: drag; }
+#dialCmp { width: 316px; height: 316px; position: absolute; left: 32px; top: 36px; -webkit-app-region: drag; }
 .cb { position: relative; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--btn); border: 1px solid var(--line); color: var(--mute); }
 .cb:hover { border-color: var(--mute); }
 .cb.on, .cb[aria-pressed=true] { background: var(--goldBg); border-color: var(--goldBg); color: #1A1400; }
@@ -174,7 +174,7 @@ html[data-theme=dark] { --key-ochre: #d1a35e; }
 .key-label.edge-start { transform: none; }
 .key-label.edge-end { transform: translateX(-100%); }
 .cmp .key-count { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); }
-.compact-controls { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--disc); }
+.compact-controls { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 3px 8px; }
 .compact-grip { position: absolute; right: 9px; bottom: 9px; width: 24px; height: 24px; cursor: nwse-resize; touch-action: none; }
 .compact-grip::after { content: ''; position: absolute; inset: 5px; background: repeating-linear-gradient(135deg, transparent 0 3px, var(--mute) 3px 4px); clip-path: polygon(100% 0,100% 100%,0 100%); }
 .locked .compact-grip { display: none; }
